@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DER - Produto / Categoria / Atributos Dinamicos</title>
+<style>
+  :root { --ink:#24292f; --muted:#57606a; --line:#d0d7de; --bg:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 28px; background:#24292f; color:#fff; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; opacity:.8; font-size:13px; }
+  .hint { margin:0; padding:14px 28px; color:var(--muted); font-size:14px; }
+  main { padding:0 20px 28px; display:flex; justify-content:center; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; max-width:100%; overflow:auto; }
+  .legend { padding:0 28px 24px; color:var(--muted); font-size:13px; line-height:1.6; }
+  code { background:#eef1f4; padding:1px 5px; border-radius:5px; font-family:Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>DER &mdash; Produto / Categoria / Atributos Din&acirc;micos</h1>
+  <p>SQLite + WinForms (.NET) &mdash; modelo EAV (Entity-Attribute-Value)</p>
+</header>
+
+<p class="hint">
+  Se o diagrama n&atilde;o aparecer, voc&ecirc; precisa de internet: o Mermaid &eacute; carregado via CDN.
+  Alternativa offline: veja o arquivo <code>DER.md</code> (vers&atilde;o em texto).
+</p>
+
+<main>
+  <div class="card">
+<pre class="mermaid">
+erDiagram
+    Categoria     ||--o{ Atributo        : "define"
+    Categoria     ||--o{ Produto         : "classifica"
+    Atributo      ||--o{ AtributoOpcao   : "tem opcoes"
+    Produto       ||--o{ ProdutoAtributo : "possui valores"
+    Atributo      ||--o{ ProdutoAtributo : "usado em"
+
+    Categoria {
+        INTEGER Id PK
+        TEXT    Nome
+    }
+    Atributo {
+        INTEGER Id PK
+        INTEGER CategoriaId FK
+        TEXT    Nome
+        TEXT    Tipo
+        INTEGER Obrigatorio
+        INTEGER Ordem
+    }
+    AtributoOpcao {
+        INTEGER Id PK
+        INTEGER AtributoId FK
+        TEXT    Valor
+    }
+    Produto {
+        INTEGER Id PK
+        TEXT    Nome
+        INTEGER CategoriaId FK
+    }
+    ProdutoAtributo {
+        INTEGER Id PK
+        INTEGER ProdutoId FK
+        INTEGER AtributoId FK
+        TEXT    Valor
+    }
+</pre>
+  </div>
+</main>
+
+<div class="legend">
+  <strong>Como ler:</strong> <code>||--o{</code> significa <em>um para muitos</em> (um registro &agrave; esquerda, v&aacute;rios &agrave; direita).<br>
+  A tabela <code>ProdutoAtributo</code> &eacute; a parte din&acirc;mica: cada linha guarda o valor de um atributo para um produto.
+</div>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'default', er: { useMaxWidth: true } });
+</script>
+</body>
+</html>
